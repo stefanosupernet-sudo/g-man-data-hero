@@ -7,32 +7,26 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="theme-color" content="#0a0e1a"/>
-<title>How AI and Google See Your Site | G-Man Data Hero — Stefano Superina</title>
-<meta name="description" content="How ChatGPT, Gemini, Perplexity and Google evaluate a website: what they can read, understand and trust. Self-audit of stefanosuperina.it and practical checklist."/>
+<title>How AI and Google See a Site | Public check | G-Man Data Hero</title>
+<meta name="description" content="Free public check: how a site shows up to Google and AI, and which ads appear in the Ads Transparency Center. ROAS stays in the account. Book a call for the real audit."/>
 <link rel="canonical" href="https://stefanosuperina.it/en/how-ai-and-google-see-you/"/>
 <link rel="alternate" hreflang="it" href="https://stefanosuperina.it/come-ti-vedono-le-ai/"/>
 <link rel="alternate" hreflang="en" href="https://stefanosuperina.it/en/how-ai-and-google-see-you/"/>
 <link rel="alternate" hreflang="x-default" href="https://stefanosuperina.it/come-ti-vedono-le-ai/"/>
-<meta property="og:title" content="How AI and Google See Your Site | G-Man Data Hero"/>
-<meta property="og:description" content="What AI and Google read, understand and cite. Self-audit and checklist for e-commerce and B2B."/>
+<meta property="og:title" content="How AI and Google See a Site | G-Man Data Hero"/>
+<meta property="og:description" content="The public surface of a site and its ads. Free. The real audit is a call."/>
 <meta property="og:url" content="https://stefanosuperina.it/en/how-ai-and-google-see-you/"/>
 <meta property="og:image" content="https://stefanosuperina.it/assets/gman-hero.jpg"/>
-<meta property="og:type" content="article"/>
+<meta property="og:type" content="website"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/home.css"/>
 <link rel="stylesheet" href="/assets/nav.css"/>
 <link rel="stylesheet" href="/assets/consent-mode.css"/>
+<link rel="stylesheet" href="/assets/public-audit.css"/>
 <script src="/assets/nav.js" defer></script>
-<style>
-.checklist{list-style:none;padding:0;margin:1.2rem 0}
-.checklist li{padding:.55rem 0 .55rem 1.6rem;position:relative;border-bottom:1px solid rgba(255,255,255,.06)}
-.checklist li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-.score-card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:1rem}
-.score-card h3{margin:0 0 .4rem;font-size:1.15rem}
-.score-card .ok{color:#4ade80;font-weight:600}
-</style>
+<script src="/assets/public-audit.js" defer></script>
 </head>
 <body>
 <header class="site-header"><div class="container header-inner">
@@ -53,65 +47,117 @@
 <a href="/en/who-i-am/">About</a>
 <a href="/en/blog/">Blog</a>
 </nav>
-<a class="btn btn-primary btn-header" href="/en/#contact">Free audit</a>
+<a class="btn btn-primary btn-header" href="#book">Book the audit</a>
 <div class="lang-switch" aria-label="Language"><span>LANG</span><a href="/come-ti-vedono-le-ai/" hreflang="it">IT</a><a href="/en/how-ai-and-google-see-you/" class="active" hreflang="en">EN</a></div>
 </div></header>
 
-<main>
-<section class="hero" style="padding-bottom:2rem"><div class="container">
-<p class="section-label">Conceptual tool · AI engines and Google</p>
-<h1>HOW AI AND GOOGLE<br><span class="highlight">SEE YOUR SITE</span></h1>
-<p class="lead">There is no button to appear in ChatGPT, Gemini or Google AI Overviews. AI and Google choose sources they can read, understand and trust. This page shows the main checks and how stefanosuperina.it looks today.</p>
-</div></section>
+<main id="public-audit" data-lang="en">
+<section class="hero" style="padding-bottom:1.5rem"><div class="container">
+<p class="section-label">Public check · about 15 seconds</p>
+<h1>HOW AI AND GOOGLE<br><span class="highlight">SEE A SITE</span></h1>
+<p class="lead">Enter a site. I show the surface: whether the name exists, whether it answers, how to find it on Google, and which ad types the public can see. I do not enter the account. I do not ask ChatGPT. The score says a lot about the outside, and nothing about what actually pays.</p>
+<form id="audit-form" class="audit-form">
+<div class="audit-field"><label for="audit-url">Site</label><input id="audit-url" name="url" required placeholder="shop.com" autocomplete="url" inputmode="url"/></div>
+<div class="audit-field"><label for="audit-brand">Brand, if it differs from the domain</label><input id="audit-brand" name="brand" placeholder="Name on the door" maxlength="80"/></div>
+<div class="audit-field" style="flex:0 0 11rem"><label for="audit-region">Ads country</label>
+<select id="audit-region" name="region">
+<option value="IT">Italy</option>
+<option value="PL">Poland</option>
+<option value="DE">Germany</option>
+<option value="FR">France</option>
+<option value="ES">Spain</option>
+<option value="GB">United Kingdom</option>
+<option value="US">United States</option>
+<option value="anywhere">Anywhere</option>
+</select></div>
+<button id="audit-go" class="btn btn-primary" type="submit">Check the surface</button>
+</form>
+<p id="audit-status" class="audit-status" role="status"></p>
+<p class="audit-note">Free, no signup. Public pages and records only. A high score here does not mean AI will cite you, or that the campaigns make money.</p>
 
-<section><div class="container">
-<p class="section-label">Three questions</p>
-<h2>THREE AREAS, THIRTEEN CHECKS</h2>
-<p style="color:var(--text-muted);max-width:42rem;margin-bottom:2rem">A score for each area. The rest is SEO, content and reputation.</p>
+<div id="audit-out" class="audit-out" hidden>
+<div class="audit-score">
+<p class="section-label" style="margin-bottom:.3rem">Surface index</p>
+<div class="audit-num"><span id="audit-score">0</span><span style="font-size:1.4rem;color:var(--text-muted,#a3a3a3)"> / 40</span></div>
+<p id="audit-score-copy" style="margin:.4rem 0 0"></p>
+<div class="audit-bar" aria-hidden="true"><span class="on" id="audit-bar-on" style="width:0"></span><span class="lock" id="audit-bar-lock" style="width:60%"></span></div>
+<p style="margin:0;color:var(--text-muted,#a3a3a3);font-size:.9rem">The hatched part is locked: tracking, catalogue, queries, spend, CPA, ROAS.</p>
+</div>
 <div class="grid-3">
-<div class="card"><h3>01 · Can AI read you?</h3>
-<ul class="checklist"><li>Google indexing</li><li>AI crawlers in robots.txt</li><li>Sitemap</li><li>HTTPS</li><li>Response speed</li></ul></div>
-<div class="card"><h3>02 · Do they understand what you do?</h3>
-<ul class="checklist"><li>Structured data (Organization / Person)</li><li>Enough text on homepage</li><li>FAQ and Q&A</li><li>Title and meta description</li><li>Contact and company data</li></ul></div>
+<div class="card"><h3>01 · Can machines reach you?</h3><ul class="audit-list" id="audit-read"></ul></div>
+<div class="card" id="audit-find"><h3>02 · Can Google find you?</h3></div>
 <div class="card"><h3>03 · Do they trust you?</h3>
-<ul class="checklist"><li>External profiles linked (sameAs)</li><li>Reviews and external proof</li><li>Recently updated content</li></ul></div>
+<ul class="audit-list">
+<li><span class="tag lock">CLOSED</span><span><strong>Copy, FAQ, schema</strong><br><span style="color:var(--text-muted)">This page cannot read someone else’s homepage. Schema, sameAs and FAQ show up in the code, or on a call.</span></span></li>
+<li><span class="tag lock">CLOSED</span><span><strong>Who cites you</strong><br><span style="color:var(--text-muted)">AI pulls from outside sources. There is no list here. There is the brand search, above.</span></span></li>
+<li><span class="tag lock">CLOSED</span><span><strong>Reviews and Merchant</strong><br><span style="color:var(--text-muted)">Stars, feed policy, disapproved products: they live in the accounts, not on this page.</span></span></li>
+</ul>
+</div>
+</div>
 </div>
 </div></section>
 
 <section><div class="container">
-<p class="section-label">Self-audit</p>
-<h2>HOW STEFANOSUPERINA.IT LOOKS TODAY</h2>
-<div class="score-card"><h3>Can they read you? <span class="ok">✓ Solid base</span></h3>
-<p style="color:var(--text-muted);margin:0">HTTPS on, sitemap present, robots.txt open to main crawlers, Google indexing active. Good speed for a static site.</p></div>
-<div class="score-card"><h3>Do they understand? <span class="ok">✓ Full schema</span></h3>
-<p style="color:var(--text-muted);margin:0">JSON-LD Organization + Person + WebSite with description, contacts, area served, languages. FAQ on homepage. Clear titles and meta on main services.</p></div>
-<div class="score-card"><h3>Do they trust you? <span class="ok">✓ Profiles linked</span></h3>
-<p style="color:var(--text-muted);margin:0">sameAs to LinkedIn, Facebook, Instagram, Analytics 4, Google Business Profile, Google Partners and WhatsApp. Blog content updated recently.</p></div>
-<p style="margin-top:1.5rem;color:var(--text-muted)">This does not guarantee citations. AI cites who answers customer questions well and who is mentioned in reliable sources. The score measures technical foundations.</p>
+<p class="section-label">Transparency Center</p>
+<h2>THE ADS THE PUBLIC CAN SEE</h2>
+<p style="color:var(--text-muted);max-width:44rem">Same idea as the <a href="https://adstransparency.google.com/?region=anywhere" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Google Ads Transparency Center</a>: creatives, format, sometimes an impression range in Europe. Never the bill. If a domain is missing, three causes look identical from outside: you don’t run ads, you run them under another legal name, or the ad points at a different domain.</p>
+<div class="ad-board" id="audit-ads-cards">
+<article class="ad-card"><h3>Search</h3><p>Text ads. Queries and CPC stay in the account.</p></article>
+<article class="ad-card"><h3>Shopping</h3><p>Product cards. Which SKUs burn budget: no.</p></article>
+<article class="ad-card"><h3>YouTube</h3><p>Video ads. Views that never buy: no.</p></article>
+<article class="ad-card"><h3>Demand Gen</h3><p>Image ads around the web. Whether they pay: no.</p></article>
+<article class="ad-card"><h3>Performance Max</h3><p>Often mixed into the same library. The winning asset: no.</p></article>
+</div>
+<p style="margin-top:1rem"><a id="audit-ads-open" class="btn btn-outline" href="https://adstransparency.google.com/?region=anywhere" target="_blank" rel="noopener noreferrer">Open the Transparency Center</a></p>
+<p class="audit-note">After a check, the button carries the domain into the public search and copies it, so you can paste it if Google does not prefill.</p>
 </div></section>
 
 <section><div class="container">
-<p class="section-label">Practical checklist</p>
-<h2>WHAT TO CHECK ON YOUR SITE</h2>
-<ul class="checklist">
-<li>robots.txt does not block GPTBot, ClaudeBot, PerplexityBot, Google-Extended</li>
-<li>sitemap.xml up to date and submitted to Search Console</li>
-<li>JSON-LD Organization or Person with sameAs to real profiles</li>
-<li>Homepage with clear text on who you are and what you do</li>
-<li>About page with bio and contacts</li>
-<li>FAQ or Q&A sections on main services</li>
-<li>Content updated in recent months</li>
-<li>LinkedIn, Instagram, Google Business consistent with the site</li>
-</ul>
-<p style="margin-top:1.5rem"><a class="btn btn-primary" href="/en/#contact">Request a free audit</a></p>
+<p class="section-label">Three questions</p>
+<h2>WHAT AI AND GOOGLE ACTUALLY LOOK AT</h2>
+<p style="color:var(--text-muted);max-width:42rem;margin-bottom:1.5rem">The check above is the glass. These are the rooms. None of them opens with an honest automatic score.</p>
+<div class="grid-3">
+<div class="card"><h3>01 · Can they read you?</h3>
+<ul class="checklist"><li>Indexing, not just “DNS answers”</li><li>robots.txt and AI crawlers</li><li>Sitemap submitted</li><li>HTTPS and real speed</li></ul>
+<p><a href="/en/services/tag-manager-tracking/" style="color:var(--accent)">Tracking</a></p></div>
+<div class="card"><h3>02 · Do they understand the offer?</h3>
+<ul class="checklist"><li>Organization and Person schema</li><li>Homepage text, not only photos</li><li>FAQ</li><li>Title and description</li></ul>
+<p><a href="/en/services/google-analytics-4/" style="color:var(--accent)">Analytics 4</a></p></div>
+<div class="card"><h3>03 · Trust, and do the ads pay?</h3>
+<ul class="checklist"><li>Matching external profiles</li><li>Merchant feed and policies</li><li>Search, Shopping, PMax, Demand Gen</li><li>ROAS on real sales</li></ul>
+<p><a href="/en/services/google-ads/" style="color:var(--accent)">Google Ads</a> · <a href="/en/services/merchant-center-feed/" style="color:var(--accent)">Merchant</a></p></div>
+</div>
+</div></section>
+
+<section id="book"><div class="container">
+<p class="section-label">Next step</p>
+<h2>IF YOU WANT THE PRECISE AUDIT</h2>
+<p style="color:var(--text-muted);max-width:40rem">On a call I look at the account, tags, feed and the queries this page cannot see. That is where the glass becomes the engine.</p>
+<p style="margin:1rem 0"><a id="audit-book" class="btn btn-primary" href="https://wa.me/393471988894">Message me on WhatsApp</a></p>
+<form action="https://formsubmit.co/stefano.superina@gmail.com" method="POST" class="contact-box" style="max-width:480px">
+<input type="hidden" name="_subject" value="Precise audit — how AI and Google see you"/>
+<input type="hidden" name="_captcha" value="false"/>
+<input type="hidden" name="_next" value="https://stefanosuperina.it/en/how-ai-and-google-see-you/"/>
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
+<input type="hidden" id="audit-domain-field" name="domain" value=""/>
+<label>Name *</label>
+<input required name="name" placeholder="Your name"/>
+<label>Email *</label>
+<input type="email" required name="email" placeholder="name@company.com"/>
+<label>What you want to understand</label>
+<textarea name="message" rows="3" placeholder="Site, monthly spend, main question"></textarea>
+<button type="submit" class="btn btn-outline" style="width:100%">Ask for a call</button>
+</form>
 </div></section>
 
 <section><div class="container">
 <p class="section-label">FAQ</p>
-<h2>FREQUENTLY ASKED QUESTIONS</h2>
-<details class="faq-item"><summary>If the score is high, will AI cite me?</summary><p style="color:var(--text-muted);margin-top:.5rem">Not necessarily. It measures technical foundations. Citations depend on useful content and external mentions.</p></details>
-<details class="faq-item"><summary>Do you really ask ChatGPT what it thinks of the site?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. We check technical factors and external sources. AI answers change with every question.</p></details>
-<details class="faq-item"><summary>Can I use this on a competitor’s site?</summary><p style="color:var(--text-muted);margin-top:.5rem">Yes, on any public site. A good way to compare.</p></details>
+<h2>BEFORE YOU USE IT</h2>
+<details class="faq-item"><summary>Is this actually an audit?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. It is the public surface: DNS, HTTPS response, mail, and the doors to Google and the Transparency Center. The precise audit is the call.</p></details>
+<details class="faq-item"><summary>Do you ask ChatGPT what it thinks?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. Answers change every time. We check public signals, not a chat.</p></details>
+<details class="faq-item"><summary>Can you see spend, ROAS and conversions?</summary><p style="color:var(--text-muted);margin-top:.5rem">No, and nobody can without the account. The Transparency Center shows creatives, not the bill.</p></details>
+<details class="faq-item"><summary>If the score is high, will AI cite me?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. Those 40 points only say the name exists and answers. Citations and sales live somewhere else.</p></details>
+<details class="faq-item"><summary>Can I check a competitor?</summary><p style="color:var(--text-muted);margin-top:.5rem">Yes, on any public domain. Useful to see if they show up in the Transparency Center. Not for copying their ROAS: it isn’t there.</p></details>
 </div></section>
 </main>
 
@@ -123,9 +169,14 @@
 <a href="https://www.facebook.com/stefano.superina" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">Facebook</a>
 <a href="https://www.instagram.com/g_man.your_data_hero" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">Instagram</a>
 <a href="https://analytics4.online" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">Analytics 4</a>
-<a href="https://share.google/36XGgavzV9jgk2CKk" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">Google Business</a>
+<a href="https://share.google/36XGgavzV9jgk2CKk" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Google Business</a>
 </p>
 </div>
 </footer>
+<style>
+.checklist{list-style:none;padding:0;margin:.8rem 0}
+.checklist li{padding:.4rem 0 .4rem 1.4rem;position:relative}
+.checklist li:before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:700}
+</style>
 </body>
 </html>
