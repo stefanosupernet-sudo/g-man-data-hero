@@ -39,7 +39,67 @@
   <script src="/assets/nav.js" defer></script>
   <script src="/assets/i18n-router.js" defer></script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ProfessionalService","name":"G-Man Data Hero — Stefano Superina","url":"https://stefanosuperina.it/en/","description":"English-speaking Google Ads consultant. Former Google Strategist, Google Partner since 2020."}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": "https://stefanosuperina.it/#organization",
+        "name": "G-Man Data Hero",
+        "alternateName": "Stefano Superina — G-Man Data Hero",
+        "url": "https://stefanosuperina.it/",
+        "logo": { "@type": "ImageObject", "url": "https://stefanosuperina.it/assets/gman-hero.jpg" },
+        "image": "https://stefanosuperina.it/assets/gman-hero.jpg",
+        "description": "English-speaking Google Ads consultant and conversion tracking expert. Former Google Strategist (Krakow 2016–2022), Google Partner since 2020. Free audits, GA4/GTM, Merchant Center and ROI-focused campaigns.",
+        "founder": { "@id": "https://stefanosuperina.it/#person" },
+        "email": "stefano.superina@gmail.com",
+        "telephone": "+393471988894",
+        "address": { "@type": "PostalAddress", "addressLocality": "Kraków", "addressCountry": "PL" },
+        "areaServed": ["IT", "EU", "Worldwide"],
+        "knowsLanguage": ["en", "it"],
+        "sameAs": [
+          "https://www.linkedin.com/in/stefanosuperina",
+          "https://www.facebook.com/stefano.superina",
+          "https://www.google.com/partners/agency?id=3219866425",
+          "https://wa.me/393471988894"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "email": "stefano.superina@gmail.com",
+          "telephone": "+393471988894",
+          "availableLanguage": ["English", "Italian"]
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://stefanosuperina.it/#person",
+        "name": "Stefano Superina",
+        "url": "https://stefanosuperina.it/en/who-i-am/",
+        "image": "https://stefanosuperina.it/assets/gman-hero.jpg",
+        "jobTitle": "Google Ads Consultant & Tracking Expert",
+        "worksFor": { "@id": "https://stefanosuperina.it/#organization" },
+        "description": "Former Google Strategist in Krakow (2016–2022). Google Partner since 2020. Helps e-commerce and B2B teams fix tracking and run ROI-focused campaigns.",
+        "email": "stefano.superina@gmail.com",
+        "telephone": "+393471988894",
+        "address": { "@type": "PostalAddress", "addressLocality": "Kraków", "addressCountry": "PL" },
+        "knowsLanguage": ["en", "it"],
+        "sameAs": [
+          "https://www.linkedin.com/in/stefanosuperina",
+          "https://www.facebook.com/stefano.superina",
+          "https://www.google.com/partners/agency?id=3219866425"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://stefanosuperina.it/#website",
+        "url": "https://stefanosuperina.it/",
+        "name": "G-Man Data Hero",
+        "publisher": { "@id": "https://stefanosuperina.it/#organization" },
+        "inLanguage": ["en-US", "it-IT"]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -193,6 +253,11 @@
   <footer>
     <div class="container">
       <p>© Stefano Superina — G-Man, Your Data Hero · <a href="/en/services/">Services</a> · <a href="/en/who-i-am/">About</a> · <a href="/en/blog/">Blog</a></p>
+      <p style="margin:.6rem 0 .4rem;font-size:.9rem">
+        <a href="https://www.linkedin.com/in/stefanosuperina" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">LinkedIn</a>
+        <a href="https://www.facebook.com/stefano.superina" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">Facebook</a>
+        <a href="https://wa.me/393471988894" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">WhatsApp</a>
+      </p>
       <a class="partner-badge" href="https://www.google.com/partners/agency?id=3219866425" target="_blank" rel="noopener noreferrer" title="Verify Google Partner" aria-label="Verified Google Partner">
         <img src="/assets/google-partner.webp" alt="Google Partner" width="56" height="54" loading="lazy" decoding="async" />
       </a>
