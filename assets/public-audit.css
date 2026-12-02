@@ -1,0 +1,27 @@
+.audit-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;margin-top:1.25rem}
+.audit-field{display:flex;flex-direction:column;gap:.35rem;min-width:12rem;flex:1}
+.audit-field label{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#a3a3a3)}
+.audit-field input,.audit-field select{background:#0e1424;color:var(--text,#f4f4f5);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:.75rem .9rem;font:inherit}
+.audit-note{color:var(--text-muted,#a3a3a3);max-width:44rem;margin-top:1rem}
+.audit-out{margin-top:1.75rem}
+.audit-score{background:var(--card,#141a2a);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.2rem 1.3rem;margin-bottom:1.25rem}
+.audit-num{font-family:"Bebas Neue",sans-serif;font-size:3.2rem;line-height:1;color:var(--accent,#f5a524)}
+.audit-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:.7rem 0}
+.audit-bar .on{background:var(--accent,#f5a524)}
+.audit-bar .lock{background:repeating-linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.16) 6px,transparent 6px,transparent 12px)}
+.audit-list{list-style:none;padding:0;margin:.4rem 0 0}
+.audit-list li{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.95rem}
+.tag{flex:0 0 auto;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:99px;padding:.15rem .45rem;margin-top:.15rem}
+.tag.ok{background:rgba(74,222,128,.15);color:#4ade80}
+.tag.bad{background:rgba(248,113,113,.15);color:#f87171}
+.tag.mid{background:rgba(251,191,36,.15);color:#fbbf24}
+.tag.lock{background:rgba(255,255,255,.08);color:#d4d4d8}
+.lens{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.lens a{color:var(--accent,#f5a524);border:1px solid rgba(245,165,36,.4);border-radius:999px;padding:.45rem .8rem;text-decoration:none;font-weight:600;font-size:.9rem}
+.ad-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-top:1rem}
+.ad-card{background:#101624;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1rem;min-height:150px}
+.ad-card h3{margin:0 0 .35rem;font-size:1rem}
+.ad-card p{margin:0;color:var(--text-muted,#a3a3a3);font-size:.9rem}
+.ad-card .miss{margin-top:.55rem;color:#fbbf24;font-size:.85rem}
+.audit-status{min-height:1.2rem;color:var(--text-muted,#a3a3a3)}
+@media(max-width:720px){.audit-form{flex-direction:column;align-items:stretch}}
