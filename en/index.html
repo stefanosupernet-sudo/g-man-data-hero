@@ -39,75 +39,74 @@
   <script src="/assets/nav.js" defer></script>
   <script src="/assets/i18n-router.js" defer></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["Organization", "ProfessionalService"],
-        "@id": "https://stefanosuperina.it/#organization",
-        "name": "G-Man Data Hero",
-        "alternateName": "Stefano Superina — G-Man Data Hero",
-        "url": "https://stefanosuperina.it/",
-        "logo": { "@type": "ImageObject", "url": "https://stefanosuperina.it/assets/gman-hero.jpg" },
-        "image": "https://stefanosuperina.it/assets/gman-hero.jpg",
-        "description": "English-speaking Google Ads consultant and conversion tracking expert. Former Google Strategist (Krakow 2016–2022), Google Partner since 2020. Free audits, GA4/GTM, Merchant Center and ROI-focused campaigns.",
-        "founder": { "@id": "https://stefanosuperina.it/#person" },
-        "email": "stefano.superina@gmail.com",
-        "telephone": "+393471988894",
-        "address": { "@type": "PostalAddress", "addressLocality": "Kraków", "addressCountry": "PL" },
-        "areaServed": ["IT", "EU", "Worldwide"],
-        "knowsLanguage": ["en", "it"],
-        "sameAs": [
-          "https://www.linkedin.com/in/stefanosuperina",
-          "https://www.facebook.com/stefano.superina",
-          "https://www.instagram.com/g_man.your_data_hero",
-          "https://analytics4.online",
-          "https://share.google/36XGgavzV9jgk2CKk",
-          "https://www.google.com/search?kgmid=/g/11h4g71jkx&q=Analytics+4",
-          "https://www.google.com/partners/agency?id=3219866425",
-          "https://wa.me/393471988894"
-        ],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "customer service",
-          "email": "stefano.superina@gmail.com",
-          "telephone": "+393471988894",
-          "availableLanguage": ["English", "Italian"]
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://stefanosuperina.it/#person",
+      "name": "Stefano Superina",
+      "alternateName": ["G-Man", "G-Man Data Hero", "G-Man, Your Data Hero"],
+      "url": "https://stefanosuperina.it/chi-sono/",
+      "image": "https://stefanosuperina.it/assets/gman-fullbody.jpg",
+      "jobTitle": "Google Ads Consultant and Tracking Expert",
+      "description": "Stefano Superina, known as G-Man, your data hero. Former Google Strategist in Krakow (2016–2022), Google Partner since 2020. Google Ads, conversion tracking, GA4, GTM and Merchant Center.",
+      "email": "stefano.superina@gmail.com",
+      "telephone": "+393471988894",
+      "knowsLanguage": ["it", "en"],
+      "sameAs": [
+        "https://www.linkedin.com/in/stefanosuperina",
+        "https://www.facebook.com/stefano.superina",
+        "https://www.instagram.com/g_man.your_data_hero"
+      ],
+      "worksFor": { "@id": "https://stefanosuperina.it/#organization" },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Università Politecnica delle Marche"
       },
-      {
-        "@type": "Person",
-        "@id": "https://stefanosuperina.it/#person",
-        "name": "Stefano Superina",
-        "url": "https://stefanosuperina.it/en/who-i-am/",
-        "image": "https://stefanosuperina.it/assets/gman-hero.jpg",
-        "jobTitle": "Google Ads Consultant & Tracking Expert",
-        "worksFor": { "@id": "https://stefanosuperina.it/#organization" },
-        "description": "Former Google Strategist in Krakow (2016–2022). Google Partner since 2020. Helps e-commerce and B2B teams fix tracking and run ROI-focused campaigns.",
-        "email": "stefano.superina@gmail.com",
-        "telephone": "+393471988894",
-        "address": { "@type": "PostalAddress", "addressLocality": "Kraków", "addressCountry": "PL" },
-        "knowsLanguage": ["en", "it"],
-        "sameAs": [
-          "https://www.linkedin.com/in/stefanosuperina",
-          "https://www.facebook.com/stefano.superina",
-          "https://www.instagram.com/g_man.your_data_hero",
-          "https://analytics4.online",
-          "https://share.google/36XGgavzV9jgk2CKk",
-          "https://www.google.com/partners/agency?id=3219866425"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://stefanosuperina.it/#website",
-        "url": "https://stefanosuperina.it/",
-        "name": "G-Man Data Hero",
-        "publisher": { "@id": "https://stefanosuperina.it/#organization" },
-        "inLanguage": ["en-US", "it-IT"]
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Google Partner",
+        "url": "https://www.google.com/partners/agency?id=3219866425",
+        "credentialCategory": "Professional certification"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://stefanosuperina.it/#organization",
+      "name": "G-Man Data Hero",
+      "alternateName": "G-Man, Your Data Hero",
+      "url": "https://stefanosuperina.it/",
+      "image": "https://stefanosuperina.it/assets/gman-fullbody.jpg",
+      "description": "Professional brand of Stefano Superina, known as G-Man. Google Ads, conversion tracking, GA4, GTM and Merchant Center. Former Google Strategist, Google Partner since 2020.",
+      "founder": { "@id": "https://stefanosuperina.it/#person" },
+      "email": "stefano.superina@gmail.com",
+      "telephone": "+393471988894",
+      "areaServed": ["Italy", "Europe"],
+      "sameAs": [
+        "https://www.instagram.com/g_man.your_data_hero"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "stefano.superina@gmail.com",
+        "telephone": "+393471988894",
+        "url": "https://wa.me/393471988894",
+        "availableLanguage": ["Italian", "English"]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://stefanosuperina.it/#website",
+      "url": "https://stefanosuperina.it/",
+      "name": "G-Man Data Hero",
+      "alternateName": "Stefano Superina — G-Man, your data hero",
+      "publisher": { "@id": "https://stefanosuperina.it/#person" },
+      "inLanguage": ["it-IT", "en-US"]
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <header class="site-header"><div class="container header-inner">
@@ -264,8 +263,6 @@
         <a href="https://www.linkedin.com/in/stefanosuperina" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">LinkedIn</a>
         <a href="https://www.facebook.com/stefano.superina" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">Facebook</a>
         <a href="https://www.instagram.com/g_man.your_data_hero" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">Instagram</a>
-        <a href="https://analytics4.online" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">Analytics 4</a>
-        <a href="https://share.google/36XGgavzV9jgk2CKk" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-right:.8rem">Google Business</a>
         <a href="https://wa.me/393471988894" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">WhatsApp</a>
       </p>
       <a class="partner-badge" href="https://www.google.com/partners/agency?id=3219866425" target="_blank" rel="noopener noreferrer" title="Verify Google Partner" aria-label="Verified Google Partner">
