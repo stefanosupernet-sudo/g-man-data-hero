@@ -3,7 +3,7 @@
 .audit-field label{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#a3a3a3)}
 .audit-field input,.audit-field select{background:#0e1424;color:var(--text,#f4f4f5);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:.75rem .9rem;font:inherit}
 .audit-note{color:var(--text-muted,#a3a3a3);max-width:44rem;margin-top:1rem}
-.audit-out{margin-top:1.75rem}
+.audit-out{margin-top:1.75rem;scroll-margin-top:84px}
 .audit-verdict{font-family:"Bebas Neue",sans-serif;font-size:clamp(2rem,4vw,2.8rem);line-height:1.05;letter-spacing:.02em;margin:.15rem 0 .55rem}
 .audit-score{background:var(--card,#141a2a);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.2rem 1.3rem;margin-bottom:1.25rem}
 .audit-num{font-family:"Bebas Neue",sans-serif;font-size:3.2rem;line-height:1;color:var(--accent,#f5a524)}
