@@ -56,6 +56,20 @@
     var label = state === "ok" ? "OK" : state === "bad" ? "NO" : state === "mid" ? (en ? "PARTIAL" : "PARZIALE") : (en ? "CLOSED" : "CHIUSO");
     return '<li><span class="tag ' + state + '">' + label + '</span><span><strong>' + esc(title) + '</strong><br><span style="color:var(--text-muted,#a3a3a3)">' + esc(detail) + "</span></span></li>";
   }
+  function answer(kind, title, text) {
+    var word = kind === "yes" ? (en ? "Yes" : "Sì") : kind === "no" ? "No" : (en ? "Not shown" : "Non risulta");
+    return '<article class="card answer-card"><h3>' + esc(title) + '</h3><p class="yn ' + kind + '">' + word + '</p><p>' + esc(text) + "</p></article>";
+  }
+  var regions = {
+    IT: en ? "Italy" : "Italia",
+    PL: en ? "Poland" : "Polonia",
+    DE: en ? "Germany" : "Germania",
+    FR: en ? "France" : "Francia",
+    ES: en ? "Spain" : "Spagna",
+    GB: en ? "the United Kingdom" : "Regno Unito",
+    US: en ? "the United States" : "Stati Uniti",
+    anywhere: en ? "every country" : "tutti i paesi"
+  };
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -67,7 +81,7 @@
       return;
     }
     btn.disabled = true;
-    status.textContent = en ? "Reading only what is public\u2026" : "Leggo solo ci\u00f2 che \u00e8 pubblico\u2026";
+    status.textContent = en ? "Checking whether the site exists and opens…" : "Controllo se il sito esiste e se si apre…";
     var bare = host.replace(/^www\./, "");
     Promise.all([
       dns(bare, "A").catch(function () { return null; }),
@@ -100,63 +114,93 @@
       var transparency = "https://adstransparency.google.com/?region=" + encodeURIComponent(region) + "&domain=" + encodeURIComponent(bare);
       var pagespeed = "https://pagespeed.web.dev/analysis?url=" + encodeURIComponent(origin);
       var rich = "https://search.google.com/test/rich-results?url=" + encodeURIComponent(origin);
+      var place = regions[region] || region;
       var waText = en
         ? "Hi Stefano, I want a precise audit of " + bare + (brand ? " (" + brand + ")" : "") + ". The public check is not enough."
         : "Ciao Stefano, vorrei un audit preciso di " + bare + (brand ? " (" + brand + ")" : "") + ". Il controllo pubblico non basta.";
       var wa = "https://wa.me/393471988894?text=" + encodeURIComponent(waText);
 
+      var title;
+      if (dnsFail) title = en ? "The public directory did not answer." : "L’elenco pubblico dei domini non ha risposto.";
+      else if (!resolves) title = en ? bare + " does not exist." : bare + " non esiste.";
+      else if (!httpsHost) title = en ? "The name exists. The page did not open from here." : "Il nome esiste. La pagina, da qui, non si è aperta.";
+      else title = en ? "The site exists and the page opens." : "Il sito esiste e la pagina si apre.";
+      $("audit-verdict").textContent = title;
+      $("audit-verdict-body").textContent = en
+        ? "Read the three answers. That is everything this page can know without opening the site or the ad account. A yes does not mean Google ranks you, that an AI will cite you, or that the ads make money."
+        : "Leggi le tre risposte. È tutto quello che questa pagina può sapere senza aprire il sito e senza entrare nell’account. Un sì non vuol dire che Google vi mette in alto, che un’AI vi cita, o che le campagne rendono.";
+
+      $("audit-answers").innerHTML =
+        answer(dnsFail ? "mid" : resolves ? "yes" : "no", en ? "Does the domain exist?" : "Il dominio esiste?",
+          dnsFail
+            ? (en ? "The public directory did not answer. Try again in a moment. The ad link below still works." : "L’elenco pubblico non ha risposto. Riprova tra un attimo. Il link agli annunci sotto funziona lo stesso.")
+            : resolves
+              ? (en ? "The name has a public address. It is not a typo, or at least not a dead name." : "Il nome ha un indirizzo pubblico. Non è un refuso, o almeno non è un nome morto.")
+              : (en ? "No public address. Check the spelling, or the site is not online." : "Nessun indirizzo pubblico. Controlla se è scritto giusto, oppure il sito non è online.")) +
+        answer(!httpsHost ? "no" : "yes", en ? "Does the page open?" : "La pagina si apre?",
+          httpsHost
+            ? (en ? "Something answered over HTTPS. I did not read the text: this page cannot open someone else’s site." : "Qualcosa ha risposto in HTTPS. Non ho letto i testi: da qui non si può aprire il sito di un altro.")
+            : (en ? "No HTTPS answer from here. It may be down, or a firewall blocking this check. It is not proof the shop is dead." : "Nessuna risposta HTTPS da qui. Può essere spento, o un firewall che blocca questo controllo. Non è la prova che il negozio sia morto.")) +
+        answer(mail ? "yes" : "mid", en ? "Is there a company mailbox?" : "C’è una mail aziendale?",
+          mail
+            ? (en ? "A mail server is published. I do not know if anyone reads it." : "C’è un server di posta. Non so se qualcuno la legge.")
+            : (en ? "None showed up. Fine for a landing page. Odd for a shop." : "Non risulta. Va bene per una landing. Strano per un negozio."));
+
+      $("audit-find").innerHTML =
+        '<div class="card"><h3>' + (en ? "Where to look on Google" : "Dove guardare su Google") + "</h3>" +
+        "<p>" + (en
+          ? "I do not invent a ranking. These open the same Google anyone can use, already searched. Position, clicks and queries are not on this page."
+          : "Non invento una posizione. Questi aprono lo stesso Google che può usare chiunque, già cercato. Posizione, click e query non stanno in questa pagina.") + "</p>" +
+        '<div class="lens">' +
+        '<a target="_blank" rel="noopener noreferrer" href="' + g(siteQ) + '">' + (en ? "Pages of this site" : "Pagine di questo sito") + "</a>" +
+        '<a target="_blank" rel="noopener noreferrer" href="' + g(brandQ) + '">' + (en ? "The name on Google" : "Il nome su Google") + "</a>" +
+        '<a target="_blank" rel="noopener noreferrer" href="' + pagespeed + '">' + (en ? "How fast the page is" : "Quanto è veloce la pagina") + "</a>" +
+        '<a target="_blank" rel="noopener noreferrer" href="' + rich + '">' + (en ? "Whether Google reads the structured data" : "Se Google legge i dati strutturati") + "</a>" +
+        "</div></div>";
+
       $("audit-score").textContent = dnsFail ? "\u2014" : String(points);
       $("audit-score-copy").textContent = dnsFail
-        ? (en ? "Public DNS did not answer. The doors below still open: Google and the Ads Transparency Center do not need this check." : "Il DNS pubblico non ha risposto. Le porte sotto si aprono lo stesso: Google e il Centro Trasparenza non dipendono da questo controllo.")
+        ? (en ? "No count: the directory did not answer. 40 would only measure the outside. Copy, schema, queries, spend and ROAS stay locked either way." : "Niente conteggio: l’elenco non ha risposto. 40 misurerebbe solo il fuori. Testi, schema, query, spesa e ROAS restano chiusi comunque.")
         : (en
-          ? points + " out of 40 public points. The other 60 \u2014 copy, schema, FAQ, queries, spend, ROAS \u2014 stay inside the site and the ad account."
-          : points + " su 40 punti pubblici. Gli altri 60 \u2014 testi, schema, FAQ, query, spesa, ROAS \u2014 restano dentro il sito e dentro l\u2019account.");
+          ? points + " out of 40. It counts these outside checks. It is not a grade from Google. The other 60 — copy, schema, queries, spend, ROAS — have no honest number without the account."
+          : points + " su 40. Conta questi controlli esterni. Non è un voto di Google. Gli altri 60 — testi, schema, query, spesa, ROAS — non hanno un numero onesto senza l’account.");
       $("audit-bar-on").style.width = (dnsFail ? 0 : points) + "%";
       $("audit-bar-lock").style.width = "60%";
 
       $("audit-read").innerHTML =
-        li(resolves ? "ok" : "bad", en ? "The name exists" : "Il nome esiste", resolves ? (en ? "Public DNS answers for " + bare + "." : "Il DNS pubblico risponde per " + bare + ".") : (en ? "No public address. Typo, or the site is not online." : "Nessun indirizzo pubblico. Errore di battitura, oppure il sito non \u00e8 online.")) +
-        li(httpsHost ? "ok" : "bad", "HTTPS", httpsHost ? (en ? "Something answered at " + httpsHost + ". We did not read the page." : "Qualcosa ha risposto su " + httpsHost + ". Non abbiamo letto la pagina.") : (en ? "No HTTPS answer from here. It can be a firewall, not a dead site." : "Nessuna risposta HTTPS da qui. Pu\u00f2 essere un firewall, non un sito morto.")) +
-        li(mail ? "ok" : "mid", en ? "Company mail" : "Posta aziendale", mail ? (en ? "MX records exist. A sign there is an organisation, not proof of SEO." : "Ci sono record MX. Segno che c\u2019\u00e8 un\u2019organizzazione, non una prova SEO.") : (en ? "No public MX. Fine for a landing page, odd for a shop." : "Nessun MX pubblico. Va bene per una landing, strano per un negozio.")) +
-        li(spf ? "ok" : "mid", "SPF", spf ? (en ? "A sender policy is published." : "C\u2019\u00e8 una policy di invio.") : (en ? "No SPF in public TXT. Mail can still work." : "Nessun SPF nei TXT pubblici. La posta pu\u00f2 funzionare lo stesso.")) +
-        li(dmarc ? "ok" : "mid", "DMARC", dmarc ? (en ? "DMARC is published." : "DMARC \u00e8 pubblicato.") : (en ? "No DMARC. Common, and invisible to customers." : "Niente DMARC. Frequente, e invisibile ai clienti.")) +
-        li(gverify ? "ok" : "lock", en ? "Search Console proof" : "Prova Search Console", gverify ? (en ? "A Google site-verification TXT is public." : "Un TXT di verifica Google \u00e8 pubblico.") : (en ? "Not visible from outside. Verification can live in a file or a tag." : "Non visibile da fuori. La verifica pu\u00f2 stare in un file o in un tag."));
+        li(resolves ? "ok" : "bad", en ? "The name exists" : "Il nome esiste", resolves ? (en ? "Public DNS answers for " + bare + "." : "Il DNS pubblico risponde per " + bare + ".") : (en ? "No public address." : "Nessun indirizzo pubblico.")) +
+        li(httpsHost ? "ok" : "bad", "HTTPS", httpsHost ? (en ? "Something answered at " + httpsHost + "." : "Qualcosa ha risposto su " + httpsHost + ".") : (en ? "No HTTPS answer from here." : "Nessuna risposta HTTPS da qui.")) +
+        li(mail ? "ok" : "mid", en ? "Company mail" : "Posta aziendale", mail ? (en ? "MX records exist." : "Ci sono record MX.") : (en ? "No public MX." : "Nessun MX pubblico.")) +
+        li(spf ? "ok" : "mid", "SPF", spf ? (en ? "A sender policy is published. It makes fake mail harder." : "C’è una policy di invio. Rende più difficile la posta falsa.") : (en ? "No SPF in the public records. Mail can still work." : "Nessun SPF nei registri pubblici. La posta può funzionare lo stesso.")) +
+        li(dmarc ? "ok" : "mid", "DMARC", dmarc ? (en ? "DMARC is published. It tells other servers what to do with fake mail." : "DMARC è pubblicato. Dice agli altri server cosa fare della posta falsa.") : (en ? "No DMARC. Common, and invisible to customers." : "Niente DMARC. Frequente, e invisibile ai clienti.")) +
+        li(gverify ? "ok" : "lock", en ? "Search Console proof" : "Prova Search Console", gverify ? (en ? "A Google site-verification record is public." : "Un record di verifica Google è pubblico.") : (en ? "Not visible from outside. Verification can live in a file or a tag." : "Non visibile da fuori. La verifica può stare in un file o in un tag."));
 
-      $("audit-find").innerHTML =
-        "<h3>02 \u00b7 " + (en ? "Can Google find you?" : "Google ti trova?") + "</h3>" +
-        '<p style="color:var(--text-muted,#a3a3a3)">' + (en
-          ? "We do not invent rankings. These open the same Google anyone can use. Position, clicks and queries are not on this page."
-          : "Non inventiamo posizioni. Questi link aprono lo stesso Google che pu\u00f2 usare chiunque. Posizione, click e query non stanno in questa pagina.") + "</p>" +
-        '<div class="lens">' +
-        '<a target="_blank" rel="noopener noreferrer" href="' + g(siteQ) + '">' + (en ? "Pages Google has" : "Pagine che Google ha") + "</a>" +
-        '<a target="_blank" rel="noopener noreferrer" href="' + g(brandQ) + '">' + (en ? "Brand on Google" : "Il brand su Google") + "</a>" +
-        '<a target="_blank" rel="noopener noreferrer" href="' + pagespeed + '">PageSpeed</a>' +
-        '<a target="_blank" rel="noopener noreferrer" href="' + rich + '">' + (en ? "Rich results" : "Risultati multimediali") + "</a>" +
-        "</div>";
-
-      var formats = en
-        ? [
-          ["Search", "Text ads on Google search.", "Not here: queries, CPC, impression share."],
-          ["Shopping", "Product creatives, if a feed is live.", "Not here: which SKUs burn budget."],
-          ["YouTube", "Video ads tied to this advertiser.", "Not here: views that never bought."],
-          ["Display / Demand Gen", "Image ads around the web.", "Not here: whether they only spend."],
-          ["Performance Max", "Often mixed into the same library.", "Not here: which asset really won."]
-        ]
-        : [
-          ["Search", "Annunci di testo sulla ricerca Google.", "Non qui: query, CPC, impression share."],
-          ["Shopping", "Creativit\u00e0 prodotto, se il feed \u00e8 vivo.", "Non qui: quali SKU bruciano budget."],
-          ["YouTube", "Video legati a questo inserzionista.", "Non qui: le view che non comprano."],
-          ["Display / Demand Gen", "Annunci illustrati nel resto del web.", "Non qui: se servono solo a spendere."],
-          ["Performance Max", "Spesso mescolata nella stessa libreria.", "Non qui: quale asset ha vinto davvero."]
-        ];
-      $("audit-ads-cards").innerHTML = formats.map(function (f) {
-        return '<article class="ad-card"><h3>' + esc(f[0]) + "</h3><p>" + esc(f[1]) + '</p><p class="miss">' + esc(f[2]) + "</p></article>";
-      }).join("");
       var openAds = $("audit-ads-open");
       openAds.href = transparency;
+      openAds.className = "btn btn-primary";
+      openAds.textContent = en ? "See the ads of " + bare : "Vedi gli annunci di " + bare;
       openAds.onclick = function () {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(bare).catch(function () {});
       };
+      var note = $("audit-ads-note");
+      if (note) {
+        note.textContent = en
+          ? "Opens the public gallery for " + bare + " in " + place + ". If the search box is empty, paste: " + bare + " is already copied. If nothing appears, three causes look the same from outside: no ads, ads under another company name, or the ad points at a different domain."
+          : "Apre la vetrina pubblica di " + bare + " in " + place + ". Se il campo è vuoto, incolla: " + bare + " è già copiato. Se non compare niente, da fuori le cause sono uguali: niente ads, ads a nome di un’altra società, o l’annuncio punta a un altro dominio.";
+      }
+      var live = $("audit-ads-live");
+      if (live) {
+        live.innerHTML =
+          '<div class="card" style="margin-top:1rem"><h3>' + esc(en ? "How to read the card" : "Come si legge la scheda") + " · " + esc(bare) + "</h3>" +
+          "<p>" + esc(en
+            ? "Google does not allow this site to paste the ads in place. The orange button opens the real cards. On each card, read only this:"
+            : "Google non permette di incollare gli annunci in questa pagina. Il pulsante arancione apre le schede vere. Su ogni scheda leggi solo questo:") + "</p>" +
+          '<ul class="audit-list">' +
+          "<li><span class=\"tag ok\">1</span><span><strong>" + (en ? "The picture or the text" : "La foto o il testo") + "</strong><br><span style=\"color:var(--text-muted,#a3a3a3)\">" + (en ? "That is the ad, as people can see it." : "È l’annuncio, come può vederlo la gente.") + "</span></span></li>" +
+          "<li><span class=\"tag mid\">2</span><span><strong>" + (en ? "The name at the top" : "Il nome in alto") + "</strong><br><span style=\"color:var(--text-muted,#a3a3a3)\">" + (en ? "Who pays. It may not be the same as the domain." : "Chi paga. Può non coincidere con il dominio.") + "</span></span></li>" +
+          "<li><span class=\"tag lock\">3</span><span><strong>" + (en ? "The dates" : "Le date") + "</strong><br><span style=\"color:var(--text-muted,#a3a3a3)\">" + (en ? "When it was seen. Not the spend, not the sales, not the ROAS." : "Quando è stato visto. Non la spesa, non le vendite, non il ROAS.") + "</span></span></li>" +
+          "</ul></div>";
+      }
 
       var book = $("audit-book");
       book.href = wa;
@@ -164,10 +208,10 @@
       if (hidden) hidden.value = bare + (brand ? " | " + brand : "") + " | region " + region;
 
       out.hidden = false;
-      status.textContent = en ? "Done. This is the glass. The engine is not." : "Fatto. Questo \u00e8 il vetro. Il motore no.";
+      status.textContent = en ? "Done. The three answers are the result. The ads open below." : "Fatto. Le tre risposte sono il risultato. Gli annunci si aprono più sotto.";
       out.scrollIntoView({ behavior: "smooth", block: "start" });
     }).catch(function () {
-      status.textContent = en ? "The check stopped. Try again in a moment." : "Il controllo si \u00e8 fermato. Riprova tra un attimo.";
+      status.textContent = en ? "The check stopped. Try again in a moment." : "Il controllo si è fermato. Riprova tra un attimo.";
     }).then(function () {
       btn.disabled = false;
     });

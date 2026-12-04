@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="en" href="https://stefanosuperina.it/en/how-ai-and-google-see-you/"/>
 <link rel="alternate" hreflang="x-default" href="https://stefanosuperina.it/come-ti-vedono-le-ai/"/>
 <meta property="og:title" content="How AI and Google See a Site | G-Man Data Hero"/>
-<meta property="og:description" content="The public surface of a site and its ads. Free. The real audit is a call."/>
+<meta property="og:description" content="Whether the site exists, whether it opens, and where the public ads are. The real audit is a call."/>
 <meta property="og:url" content="https://stefanosuperina.it/en/how-ai-and-google-see-you/"/>
 <meta property="og:image" content="https://stefanosuperina.it/assets/gman-hero.jpg"/>
 <meta property="og:type" content="website"/>
@@ -55,7 +55,7 @@
 <section class="hero" style="padding-bottom:1.5rem"><div class="container">
 <p class="section-label">Public check · about 15 seconds</p>
 <h1>HOW AI AND GOOGLE<br><span class="highlight">SEE A SITE</span></h1>
-<p class="lead">Enter a site. I show the surface: whether the name exists, whether it answers, how to find it on Google, and which ad types the public can see. I do not enter the account. I do not ask ChatGPT. The score says a lot about the outside, and nothing about what actually pays.</p>
+<p class="lead">Enter a site. The orange button looks only at public facts: whether the domain exists, whether the page opens, and where to see the ads Google shows everyone. I do not enter the account. I do not ask ChatGPT. I do not see spend or ROAS.</p>
 <form id="audit-form" class="audit-form">
 <div class="audit-field"><label for="audit-url">Site</label><input id="audit-url" name="url" required placeholder="shop.com" autocomplete="url" inputmode="url"/></div>
 <div class="audit-field"><label for="audit-brand">Brand, if it differs from the domain</label><input id="audit-brand" name="brand" placeholder="Name on the door" maxlength="80"/></div>
@@ -70,46 +70,42 @@
 <option value="US">United States</option>
 <option value="anywhere">Anywhere</option>
 </select></div>
-<button id="audit-go" class="btn btn-primary" type="submit">Check the surface</button>
+<button id="audit-go" class="btn btn-primary" type="submit">Show me what is visible</button>
 </form>
 <p id="audit-status" class="audit-status" role="status"></p>
-<p class="audit-note">Free, no signup. Public pages and records only. A high score here does not mean AI will cite you, or that the campaigns make money.</p>
+<p class="audit-note">“What is visible” means three things: the site exists, the page answers, and the public ads can be opened. It is not a Google score and it is not an audit.</p>
 
 <div id="audit-out" class="audit-out" hidden>
+<p class="section-label">What shows from the outside</p>
+<h2 id="audit-verdict" class="audit-verdict"></h2>
+<p id="audit-verdict-body" class="audit-note" style="margin-top:0"></p>
+<div class="grid-3" id="audit-answers"></div>
+<div id="audit-find" class="audit-find"></div>
+<details class="faq-item audit-tech">
+<summary>Numbers and jargon, if you want them</summary>
+<ul class="audit-list" id="audit-read"></ul>
 <div class="audit-score">
-<p class="section-label" style="margin-bottom:.3rem">Surface index</p>
+<p class="section-label" style="margin-bottom:.3rem">A count, not a grade</p>
 <div class="audit-num"><span id="audit-score">0</span><span style="font-size:1.4rem;color:var(--text-muted,#a3a3a3)"> / 40</span></div>
 <p id="audit-score-copy" style="margin:.4rem 0 0"></p>
 <div class="audit-bar" aria-hidden="true"><span class="on" id="audit-bar-on" style="width:0"></span><span class="lock" id="audit-bar-lock" style="width:60%"></span></div>
-<p style="margin:0;color:var(--text-muted,#a3a3a3);font-size:.9rem">The hatched part is locked: tracking, catalogue, queries, spend, CPA, ROAS.</p>
 </div>
-<div class="grid-3">
-<div class="card"><h3>01 · Can machines reach you?</h3><ul class="audit-list" id="audit-read"></ul></div>
-<div class="card" id="audit-find"><h3>02 · Can Google find you?</h3></div>
-<div class="card"><h3>03 · Do they trust you?</h3>
-<ul class="audit-list">
-<li><span class="tag lock">CLOSED</span><span><strong>Copy, FAQ, schema</strong><br><span style="color:var(--text-muted)">This page cannot read someone else’s homepage. Schema, sameAs and FAQ show up in the code, or on a call.</span></span></li>
-<li><span class="tag lock">CLOSED</span><span><strong>Who cites you</strong><br><span style="color:var(--text-muted)">AI pulls from outside sources. There is no list here. There is the brand search, above.</span></span></li>
-<li><span class="tag lock">CLOSED</span><span><strong>Reviews and Merchant</strong><br><span style="color:var(--text-muted)">Stars, feed policy, disapproved products: they live in the accounts, not on this page.</span></span></li>
-</ul>
-</div>
-</div>
+</details>
 </div>
 </div></section>
 
-<section><div class="container">
+<section id="ads"><div class="container">
 <p class="section-label">Transparency Center</p>
-<h2>THE ADS THE PUBLIC CAN SEE</h2>
-<p style="color:var(--text-muted);max-width:44rem">Same idea as the <a href="https://adstransparency.google.com/?region=anywhere" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Google Ads Transparency Center</a>: creatives, format, sometimes an impression range in Europe. Never the bill. If a domain is missing, three causes look identical from outside: you don’t run ads, you run them under another legal name, or the ad points at a different domain.</p>
+<h2>HOW TO READ THE ADS</h2>
+<p style="color:var(--text-muted);max-width:44rem">In the <a href="https://adstransparency.google.com/?region=anywhere" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Google Ads Transparency Center</a> you see the ad the way people see it: image, text or video. You do not see the bill. Google does not allow that gallery to be pasted into another site, so this page opens the right search and tells you how to read a card.</p>
 <div class="ad-board" id="audit-ads-cards">
-<article class="ad-card"><h3>Search</h3><p>Text ads. Queries and CPC stay in the account.</p></article>
-<article class="ad-card"><h3>Shopping</h3><p>Product cards. Which SKUs burn budget: no.</p></article>
-<article class="ad-card"><h3>YouTube</h3><p>Video ads. Views that never buy: no.</p></article>
-<article class="ad-card"><h3>Demand Gen</h3><p>Image ads around the web. Whether they pay: no.</p></article>
-<article class="ad-card"><h3>Performance Max</h3><p>Often mixed into the same library. The winning asset: no.</p></article>
+<article class="ad-card"><h3>The creative</h3><p>That is the real ad. Picture, text or video. You can look at it.</p></article>
+<article class="ad-card"><h3>Who pays</h3><p>The name at the top is the advertiser. It can be a company other than the site.</p></article>
+<article class="ad-card"><h3>The dates</h3><p>When the ad was seen. Not the money spent, and not whether it sold.</p></article>
 </div>
+<div id="audit-ads-live"></div>
 <p style="margin-top:1rem"><a id="audit-ads-open" class="btn btn-outline" href="https://adstransparency.google.com/?region=anywhere" target="_blank" rel="noopener noreferrer">Open the Transparency Center</a></p>
-<p class="audit-note">After a check, the button carries the domain into the public search and copies it, so you can paste it if Google does not prefill.</p>
+<p class="audit-note" id="audit-ads-note">Check a site first. Then the button opens the public search for that domain and copies it, if Google does not fill the box.</p>
 </div></section>
 
 <section><div class="container">
@@ -153,10 +149,10 @@
 <section><div class="container">
 <p class="section-label">FAQ</p>
 <h2>BEFORE YOU USE IT</h2>
-<details class="faq-item"><summary>Is this actually an audit?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. It is the public surface: DNS, HTTPS response, mail, and the doors to Google and the Transparency Center. The precise audit is the call.</p></details>
+<details class="faq-item"><summary>Is this actually an audit?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. It says whether the site exists and opens, and it takes you to the public ads. The precise audit is the call.</p></details>
 <details class="faq-item"><summary>Do you ask ChatGPT what it thinks?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. Answers change every time. We check public signals, not a chat.</p></details>
 <details class="faq-item"><summary>Can you see spend, ROAS and conversions?</summary><p style="color:var(--text-muted);margin-top:.5rem">No, and nobody can without the account. The Transparency Center shows creatives, not the bill.</p></details>
-<details class="faq-item"><summary>If the score is high, will AI cite me?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. Those 40 points only say the name exists and answers. Citations and sales live somewhere else.</p></details>
+<details class="faq-item"><summary>If the count is high, will AI cite me?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. Those points only say the name exists and answers. Citations and sales live somewhere else. The count sits under “Numbers and jargon”.</p></details>
 <details class="faq-item"><summary>Can I check a competitor?</summary><p style="color:var(--text-muted);margin-top:.5rem">Yes, on any public domain. Useful to see if they show up in the Transparency Center. Not for copying their ROAS: it isn’t there.</p></details>
 </div></section>
 </main>

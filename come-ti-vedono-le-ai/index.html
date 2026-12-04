@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="en" href="https://stefanosuperina.it/en/how-ai-and-google-see-you/"/>
 <link rel="alternate" hreflang="x-default" href="https://stefanosuperina.it/come-ti-vedono-le-ai/"/>
 <meta property="og:title" content="Come ti vedono le AI e Google | G-Man Data Hero"/>
-<meta property="og:description" content="La superficie pubblica del sito e delle ads. Gratis. L’audit vero si prenota."/>
+<meta property="og:description" content="Se il sito esiste, se si apre, e dove vedere gli annunci pubblici. L’audit vero si prenota."/>
 <meta property="og:url" content="https://stefanosuperina.it/come-ti-vedono-le-ai/"/>
 <meta property="og:image" content="https://stefanosuperina.it/assets/gman-hero.jpg"/>
 <meta property="og:type" content="website"/>
@@ -69,7 +69,7 @@
 <section class="hero" style="padding-bottom:1.5rem"><div class="container">
 <p class="section-label">Controllo pubblico · circa 15 secondi</p>
 <h1>COME TI VEDONO LE AI<br><span class="highlight">E GOOGLE</span></h1>
-<p class="lead">Inserisci un sito. Ti mostro la superficie: se il nome esiste, se risponde, come cercarlo su Google e quali tipi di annuncio il pubblico può vedere. Non entro nell’account. Non chiedo a ChatGPT. Il punteggio dice molto su ciò che è fuori, e niente su ciò che conta davvero.</p>
+<p class="lead">Inserisci un sito. Il pulsante arancione guarda solo cose pubbliche: se il dominio esiste, se la pagina si apre, e dove vedere gli annunci che Google mostra a tutti. Non entro nell’account. Non chiedo a ChatGPT. Non vedo spesa né ROAS.</p>
 <form id="audit-form" class="audit-form">
 <div class="audit-field"><label for="audit-url">Sito</label><input id="audit-url" name="url" required placeholder="negozio.it" autocomplete="url" inputmode="url"/></div>
 <div class="audit-field"><label for="audit-brand">Brand, se è diverso dal dominio</label><input id="audit-brand" name="brand" placeholder="Nome in vetrina" maxlength="80"/></div>
@@ -84,47 +84,42 @@
 <option value="US">Stati Uniti</option>
 <option value="anywhere">Ovunque</option>
 </select></div>
-<button id="audit-go" class="btn btn-primary" type="submit">Controlla la superficie</button>
+<button id="audit-go" class="btn btn-primary" type="submit">Mostrami cosa si vede</button>
 </form>
 <p id="audit-status" class="audit-status" role="status"></p>
-<p class="audit-note">Gratis, senza registrazione. Solo pagine e registri pubblici. Un punteggio alto qui non significa che le AI ti citeranno, né che le campagne rendono.</p>
+<p class="audit-note">«Cosa si vede» vuol dire tre cose: il sito esiste, la pagina risponde, gli annunci pubblici si possono aprire. Non è un voto di Google e non è un audit.</p>
 
 <div id="audit-out" class="audit-out" hidden>
+<p class="section-label">Cosa si vede da fuori</p>
+<h2 id="audit-verdict" class="audit-verdict"></h2>
+<p id="audit-verdict-body" class="audit-note" style="margin-top:0"></p>
+<div class="grid-3" id="audit-answers"></div>
+<div id="audit-find" class="audit-find"></div>
+<details class="faq-item audit-tech">
+<summary>Numeri e sigle, se ti servono</summary>
+<ul class="audit-list" id="audit-read"></ul>
 <div class="audit-score">
-<p class="section-label" style="margin-bottom:.3rem">Indice di superficie</p>
+<p class="section-label" style="margin-bottom:.3rem">Conteggio, non un voto</p>
 <div class="audit-num"><span id="audit-score">0</span><span style="font-size:1.4rem;color:var(--text-muted,#a3a3a3)"> / 40</span></div>
 <p id="audit-score-copy" style="margin:.4rem 0 0"></p>
 <div class="audit-bar" aria-hidden="true"><span class="on" id="audit-bar-on" style="width:0"></span><span class="lock" id="audit-bar-lock" style="width:60%"></span></div>
-<p style="margin:0;color:var(--text-muted,#a3a3a3);font-size:.9rem">La parte tratteggiata è chiusa a chiave: tracking, catalogo, query, spesa, CPA, ROAS.</p>
 </div>
-
-<div class="grid-3">
-<div class="card"><h3>01 · Ti possono raggiungere?</h3><ul class="audit-list" id="audit-read"></ul></div>
-<div class="card" id="audit-find"><h3>02 · Google ti trova?</h3></div>
-<div class="card"><h3>03 · Di te si fidano?</h3>
-<ul class="audit-list">
-<li><span class="tag lock">CHIUSO</span><span><strong>Testo, FAQ, schema</strong><br><span style="color:var(--text-muted)">Da fuori non leggo la home: il browser del visitatore non può aprire il sito di un altro. Schema, sameAs e FAQ si vedono solo aprendo il codice, o in call.</span></span></li>
-<li><span class="tag lock">CHIUSO</span><span><strong>Chi ti cita</strong><br><span style="color:var(--text-muted)">Le AI pescano da fonti esterne. Qui non c’è l’elenco. C’è il link alla ricerca del brand, sopra.</span></span></li>
-<li><span class="tag lock">CHIUSO</span><span><strong>Recensioni e Merchant</strong><br><span style="color:var(--text-muted)">Stelle, policy del feed, prodotti rifiutati: stanno negli account, non in questa pagina.</span></span></li>
-</ul>
-</div>
-</div>
+</details>
 </div>
 </div></section>
 
-<section><div class="container">
+<section id="annunci"><div class="container">
 <p class="section-label">Centro Trasparenza</p>
-<h2>LE PUBBLICITÀ CHE IL PUBBLICO PUÒ VEDERE</h2>
-<p style="color:var(--text-muted);max-width:44rem">Come nel <a href="https://adstransparency.google.com/?region=IT" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Centro Trasparenza di Google</a>: creatività, formato, a volte una fascia di impressioni in Europa. Mai il conto. Se un dominio non compare, le cause possibili sono tre e da fuori sono indistinguibili: non fai ads, le fai a nome di un’altra società, o l’annuncio punta a un altro dominio.</p>
+<h2>GLI ANNUNCI, COME SI LEGGONO</h2>
+<p style="color:var(--text-muted);max-width:44rem">Nel <a href="https://adstransparency.google.com/?region=IT" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Centro Trasparenza di Google</a> si vede l’annuncio come lo vede la gente: immagine, testo o video. Non si vede il conto. Google non lascia incollare quella vetrina dentro un altro sito, quindi qui ti porto alla scheda già cercata e ti dico come leggerla.</p>
 <div class="ad-board" id="audit-ads-cards">
-<article class="ad-card"><h3>Search</h3><p>Annunci di testo. Query e CPC restano nell’account.</p></article>
-<article class="ad-card"><h3>Shopping</h3><p>Schede prodotto. Quali SKU bruciano budget, no.</p></article>
-<article class="ad-card"><h3>YouTube</h3><p>Video pubblicati. Le view che non comprano, no.</p></article>
-<article class="ad-card"><h3>Demand Gen</h3><p>Immagini nel resto del web. Se rendono, no.</p></article>
-<article class="ad-card"><h3>Performance Max</h3><p>Spesso mescolata nella libreria. L’asset vincente, no.</p></article>
+<article class="ad-card"><h3>La creatività</h3><p>È l’annuncio vero. Foto, testo o video. Quello si può guardare.</p></article>
+<article class="ad-card"><h3>Chi paga</h3><p>Il nome in alto è l’inserzionista. Può essere una società diversa dal sito.</p></article>
+<article class="ad-card"><h3>Le date</h3><p>Quando l’annuncio è stato visto. Non i soldi spesi, e non se ha venduto.</p></article>
 </div>
+<div id="audit-ads-live"></div>
 <p style="margin-top:1rem"><a id="audit-ads-open" class="btn btn-outline" href="https://adstransparency.google.com/?region=IT" target="_blank" rel="noopener noreferrer">Apri il Centro Trasparenza</a></p>
-<p class="audit-note">Dopo il controllo, il pulsante porta il dominio nella ricerca pubblica e lo copia, così lo incolli se Google non lo precompila.</p>
+<p class="audit-note" id="audit-ads-note">Prima controlla un sito. Poi il pulsante apre la ricerca pubblica di quel dominio e lo copia, se Google non lo scrive da solo.</p>
 </div></section>
 
 <section><div class="container">
@@ -168,10 +163,10 @@
 <section><div class="container">
 <p class="section-label">FAQ</p>
 <h2>PRIMA DI USARLO</h2>
-<details class="faq-item"><summary>È davvero un audit?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. È la superficie pubblica: DNS, risposta HTTPS, posta, e le porte verso Google e il Centro Trasparenza. L’audit preciso è l’appuntamento.</p></details>
+<details class="faq-item"><summary>È davvero un audit?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. Dice se il sito esiste e si apre, e ti porta agli annunci pubblici. L’audit preciso è l’appuntamento.</p></details>
 <details class="faq-item"><summary>Chiedete a ChatGPT cosa pensa del sito?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. Le risposte cambiano a ogni domanda. Controlliamo segnali pubblici, non una chat.</p></details>
 <details class="faq-item"><summary>Vedete spesa, ROAS e conversioni?</summary><p style="color:var(--text-muted);margin-top:.5rem">No, e nessuno può vederli senza l’account. Il Centro Trasparenza mostra creatività, non il conto.</p></details>
-<details class="faq-item"><summary>Se il punteggio è alto, le AI mi citeranno?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. 40 punti misurano se il nome esiste e risponde. Citazioni e vendite stanno altrove.</p></details>
+<details class="faq-item"><summary>Se il conteggio è alto, le AI mi citeranno?</summary><p style="color:var(--text-muted);margin-top:.5rem">No. Quei punti dicono solo che il nome esiste e risponde. Citazioni e vendite stanno altrove. Il conteggio è nascosto sotto «Numeri e sigle».</p></details>
 <details class="faq-item"><summary>Posso controllare un concorrente?</summary><p style="color:var(--text-muted);margin-top:.5rem">Sì, su qualsiasi dominio pubblico. Utile per vedere se compaiono nel Centro Trasparenza. Non per copiare il loro ROAS: quello non c’è.</p></details>
 </div></section>
 </main>
