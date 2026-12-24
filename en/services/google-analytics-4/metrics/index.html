@@ -5,9 +5,18 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJ43MG4PXR');</script>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
-<title>Important GA4 metrics | G-Man Data Hero</title>
-<meta name="description" content="GA4 metrics that matter: key events, geo, demographics, engagement."/>
+<title>GA4 Metrics Definitions: Key Events, Engagement & ROAS Inputs | G-Man</title>
+<meta name="description" content="GA4 metrics definitions that matter for Google Ads: key events, engagement rate, sessions, geography and conversion value. How to read Google Analytics 4 metrics without vanity numbers."/>
 <link rel="canonical" href="https://stefanosuperina.it/en/services/google-analytics-4/metrics/"/>
+<link rel="alternate" hreflang="it" href="https://stefanosuperina.it/servizi/google-analytics-4/metriche/"/>
+<link rel="alternate" hreflang="en" href="https://stefanosuperina.it/en/services/google-analytics-4/metrics/"/>
+<link rel="alternate" hreflang="x-default" href="https://stefanosuperina.it/servizi/google-analytics-4/metriche/"/>
+<meta property="og:title" content="GA4 Metrics Definitions | G-Man Data Hero"/>
+<meta property="og:description" content="Google Analytics 4 metrics explained: key events, engagement rate, geo and the numbers that should feed Google Ads."/>
+<meta property="og:url" content="https://stefanosuperina.it/en/services/google-analytics-4/metrics/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:locale" content="en_US"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
 <link rel="stylesheet" href="/assets/home.css"/><link rel="stylesheet" href="/assets/nav.css"/><link rel="stylesheet" href="/assets/consent-mode.css"/>
 <script src="/assets/nav.js" defer></script>
 </head><body>
@@ -27,18 +36,40 @@
 <a class="btn btn-primary btn-header" href="/en/#contact">Free audit</a>
 </div></header>
 <main class="container pillar-wrap">
+<p class="breadcrumbs"><a href="/en/">Home</a> · <a href="/en/services/google-analytics-4/">GA4</a> · Metrics</p>
 <p class="label">GA4 · Metrics</p>
-<h1>METRICS WORTH YOUR TIME</h1>
-<p class="lead">Key events, geography, demographics, engagement — read with purpose.</p>
-<p>Look at key events by channel, geo for shipping and bid logic, demographics as soft signals, engagement rate instead of old bounce-only thinking. Always tie back to margin when you can.</p>
+<h1>GA4 METRICS DEFINITIONS THAT SHOULD DRIVE GOOGLE ADS</h1>
+<p class="lead">Google Analytics 4 metrics are useful only when each number answers a business question. This page defines the GA4 metrics I actually use for ecommerce and B2B accounts.</p>
+<p>A long GA4 report is not a strategy. I start from <a class="ilink" href="/en/services/google-analytics-4/key-events/">key events</a>, then check whether those events are trustworthy enough to feed <a class="ilink" href="/en/services/google-ads/">Google Ads</a> and, for catalogues, <a class="ilink" href="/en/services/google-ads/shopping/">Shopping</a>.</p>
+<h2>Key events and conversion value</h2>
+<p><strong>Key events</strong> are the actions you marked as important: purchase, qualified lead, booked call. Volume without value is incomplete. If purchase value is missing or duplicated, Target ROAS learns the wrong lesson. Align GA4 key events with the conversions imported into Ads.</p>
+<h2>Sessions, users and engaged sessions</h2>
+<p><strong>Users</strong> count people. <strong>Sessions</strong> count visits. <strong>Engaged sessions</strong> last longer than 10 seconds, include a key event, or have at least two pageviews. Use engaged sessions to judge landing-page quality; do not treat raw sessions as success.</p>
+<h2>Engagement rate vs bounce rate</h2>
+<p>GA4 <strong>engagement rate</strong> is the share of sessions that were engaged. Bounce rate is the inverse. Read engagement rate by landing page and by campaign. A cheap CPC with a collapsed engagement rate is usually a query or creative mismatch, not a bidding problem.</p>
+<h2>Geography</h2>
+<p>Country and region help with shipping rules, language and bid adjustments. City-level geo is noisier because of VPNs and mobile networks. If Shopping spend is leaking into countries you do not serve, fix geo before raising budget.</p>
+<h2>Demographics and interests</h2>
+<p>Age, gender and interests are directional. They depend on signed-in Google signals and consent. Use them to brief creatives, not to declare a segment “unprofitable” on a thin sample.</p>
+<h2>Average engagement time</h2>
+<p>Time on page is a quality clue. Pair it with key events. A long read with zero leads can still be useful content; a 4-second paid session rarely is. When the website itself blocks measurement, see <a class="ilink" href="/en/blog/when-website-blocks-strategy/">when the website blocks strategy</a>.</p>
+<ul class="bullets">
+<li>Read metrics by channel and campaign, not only as sitewide totals</li>
+<li>Compare like-for-like periods</li>
+<li>Tie conversion value back to margin or CRM when you can</li>
+</ul>
 <div class="cta-box"><a class="btn" href="/en/#contact">Request free audit</a></div>
 <section class="faq" style="margin-top:2.5rem"><p class="label">FAQ</p><h2>Frequently asked questions</h2>
-<details class="faq-item"><summary>Bounce rate in GA4?</summary><p>Focus on engagement rate and engaged sessions.</p></details>
+<details class="faq-item"><summary>What are the most important GA4 metrics?</summary><p>Key events, conversion value, engaged sessions and engagement rate — split by channel. Everything else is supporting context.</p></details>
+<details class="faq-item"><summary>Bounce rate in GA4?</summary><p>Focus on engagement rate and engaged sessions. Bounce rate is simply the share of sessions that were not engaged.</p></details>
 <details class="faq-item"><summary>Is geo precise?</summary><p>Useful at country/region; city data has more noise.</p></details>
-<details class="faq-item"><summary>Demographics complete?</summary><p>No — depends on signals and consent.</p></details>
-<details class="faq-item"><summary>Best metric for Ads?</summary><p>Key events and value aligned with Ads conversions.</p></details>
-<details class="faq-item"><summary>Time on page?</summary><p>A quality clue, not a standalone KPI.</p></details>
+<details class="faq-item"><summary>Are demographics complete?</summary><p>No — they depend on signals and consent.</p></details>
+<details class="faq-item"><summary>Which GA4 metric should Google Ads optimize toward?</summary><p>Key events and value that match the Ads conversion actions. Session counts should not be primary conversions.</p></details>
+<details class="faq-item"><summary>Is average engagement time a KPI?</summary><p>It is a quality clue, not a standalone KPI.</p></details>
 </section>
+<div class="related" style="margin-top:2rem">
+<p><a class="ilink" href="/en/services/google-analytics-4/">GA4 setup</a> · <a class="ilink" href="/en/services/google-analytics-4/key-events/">Key events</a> · <a class="ilink" href="/en/services/google-analytics-4/remarketing-audiences/">Remarketing audiences</a> · <a class="ilink" href="/en/services/google-ads/">Google Ads</a> · <a class="ilink" href="/en/blog/google-ads-metrics-glossary/">Ads metrics glossary</a></p>
+</div>
 </main>
 <footer><div class="container"><p>© Stefano Superina</p></div></footer>
 <script src="/assets/contact-wa.js" defer></script>
