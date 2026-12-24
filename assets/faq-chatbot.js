@@ -6,7 +6,68 @@
   "use strict";
 
   var KB = [];
-  var FAQ_URL = "/blog/faq-google-ads-analytics-tracking/";
+  var IS_EN =
+    location.pathname === "/en" || location.pathname.indexOf("/en/") === 0;
+  var FAQ_URL = IS_EN
+    ? "/en/blog/faq-google-ads-analytics-tracking/"
+    : "/blog/faq-google-ads-analytics-tracking/";
+  var T = IS_EN
+    ? {
+        loading:
+          "Still loading the FAQ. Try again in a second, or open the full guide: " +
+          FAQ_URL,
+        noHit:
+          "I could not find a precise FAQ answer. Try rephrasing (for example ROAS, GA4, tracking, Consent Mode, lead generation) or request a free audit — reply within 24 hours.",
+        also: "\n\nYou may also want:\n",
+        source: "\n\nSource: FAQ #",
+        fab: "Ask the AI",
+        fabAria: "Open AI assistant",
+        panelAria: "G-Man FAQ assistant",
+        title: "G-Man assistant",
+        subtitle: "Answers from the 100 FAQs · Google Ads, tracking, GA4",
+        close: "Close",
+        placeholder: "E.g. What is ROAS? How do I track conversions?",
+        send: "Send",
+        allFaq: "Open all FAQs →",
+        ready: function (n) {
+          return "Ready: " + n + " FAQs loaded.";
+        },
+        loadingKb: "Loading FAQs…",
+        hello:
+          "Hi! I am G-Man's virtual assistant. I answer from the FAQs on Google Ads, tracking, GA4, ROAS, Consent Mode and lead generation. ",
+        ask: " What would you like to know?",
+        updated: function (n) {
+          return "Knowledge base updated: " + n + " FAQ answers available.";
+        }
+      }
+    : {
+        loading:
+          "Sto ancora caricando le FAQ. Riprova tra un secondo, oppure apri la guida completa: " +
+          FAQ_URL,
+        noHit:
+          "Non ho trovato una risposta precisa nelle FAQ. Prova a riformulare (es. ROAS, GA4, tracking, Consent Mode, lead generation) oppure richiedi un audit gratuito: ti rispondo entro 24 ore.",
+        also: "\n\nPotrebbe interessarti anche:\n",
+        source: "\n\nFonte: FAQ #",
+        fab: "Chiedi alla AI",
+        fabAria: "Apri assistente AI",
+        panelAria: "Assistente G-Man FAQ",
+        title: "Assistente G-Man",
+        subtitle: "Risposte dalle 100 FAQ · Google Ads, tracking, GA4",
+        close: "Chiudi",
+        placeholder: "Es. Cos'è il ROAS? Come tracciare le conversioni?",
+        send: "Invia",
+        allFaq: "Apri tutte le FAQ →",
+        ready: function (n) {
+          return "Pronto: " + n + " FAQ caricate.";
+        },
+        loadingKb: "Caricamento FAQ in corso…",
+        hello:
+          "Ciao! Sono l'assistente virtuale di G-Man. Rispondo usando le FAQ su Google Ads, tracking, GA4, ROAS, Consent Mode e lead generation. ",
+        ask: " Cosa vuoi sapere?",
+        updated: function (n) {
+          return "Knowledge base aggiornata: " + n + " risposte disponibili dalle FAQ.";
+        }
+      };
 
   var STOP = {
     a:1, ad:1, al:1, alla:1, allo:1, ai:1, agli:1, alle:1, con:1, da:1, dal:1, dalla:1,
@@ -105,14 +166,14 @@
   function answer(query) {
     if (!KB.length) {
       return {
-        text: "Sto ancora caricando le FAQ. Riprova tra un secondo, oppure apri la guida completa: " + FAQ_URL,
+        text: T.loading,
         meta: null
       };
     }
     var hits = search(query, 3);
     if (!hits.length || hits[0].sc < 2) {
       return {
-        text: "Non ho trovato una risposta precisa nelle FAQ. Prova a riformulare (es. ROAS, GA4, tracking, Consent Mode, lead generation) oppure richiedi un audit gratuito: ti rispondo entro 24 ore.",
+        text: T.noHit,
         meta: null
       };
     }
@@ -120,12 +181,12 @@
     var more = hits.slice(1).filter(function (h) { return h.sc >= hits[0].sc * 0.45; });
     var text = best.a;
     if (more.length) {
-      text += "\n\nPotrebbe interessarti anche:\n";
+      text += T.also;
       more.forEach(function (h) {
         text += "• " + h.item.q + "\n";
       });
     }
-    text += "\n\nFonte: FAQ #" + best.id + " — " + FAQ_URL;
+    text += T.source + best.id + " — " + FAQ_URL;
     return { text: text, meta: "FAQ #" + best.id + " · " + best.q };
   }
 
@@ -153,34 +214,34 @@
 
     var fab = el("button", "gman-chat-fab");
     fab.type = "button";
-    fab.setAttribute("aria-label", "Apri assistente AI");
-    fab.innerHTML = '<span aria-hidden="true">✦</span> Chiedi alla AI';
+    fab.setAttribute("aria-label", T.fabAria);
+    fab.innerHTML = '<span aria-hidden="true">✦</span> ' + T.fab;
     fab.addEventListener("click", openChat);
 
     var panel = el("div", "gman-chat-panel");
     panel.id = "gman-chat-panel";
     panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "Assistente G-Man FAQ");
+    panel.setAttribute("aria-label", T.panelAria);
     panel.setAttribute("aria-hidden", "true");
     panel.innerHTML =
       '<div class="gman-chat-header">' +
-        '<div><strong>Assistente G-Man</strong><span>Risposte dalle 100 FAQ · Google Ads, tracking, GA4</span></div>' +
-        '<button type="button" class="gman-chat-close" aria-label="Chiudi">×</button>' +
+        '<div><strong>' + T.title + '</strong><span>' + T.subtitle + '</span></div>' +
+        '<button type="button" class="gman-chat-close" aria-label="' + T.close + '">×</button>' +
       '</div>' +
       '<div class="gman-chat-messages" id="gman-chat-messages"></div>' +
       '<form class="gman-chat-form" id="gman-chat-form">' +
-        '<input id="gman-chat-input" type="text" autocomplete="off" placeholder="Es. Cos\'è il ROAS? Come tracciare le conversioni?" maxlength="300" />' +
-        '<button type="submit" class="gman-chat-send">Invia</button>' +
+        '<input id="gman-chat-input" type="text" autocomplete="off" placeholder="' + T.placeholder + '" maxlength="300" />' +
+        '<button type="submit" class="gman-chat-send">' + T.send + '</button>' +
       '</form>' +
-      '<div class="gman-chat-footer"><a href="' + FAQ_URL + '">Apri tutte le FAQ →</a></div>';
+      '<div class="gman-chat-footer"><a href="' + FAQ_URL + '">' + T.allFaq + '</a></div>';
 
     root.appendChild(panel);
     root.appendChild(fab);
     document.body.appendChild(root);
 
     var msgs = document.getElementById("gman-chat-messages");
-    var ready = KB.length ? ("Pronto: " + KB.length + " FAQ caricate.") : "Caricamento FAQ in corso…";
-    addMsg(msgs, "bot", "Ciao! Sono l'assistente virtuale di G-Man. Rispondo usando le FAQ su Google Ads, tracking, GA4, ROAS, Consent Mode e lead generation. " + ready + " Cosa vuoi sapere?");
+    var ready = KB.length ? T.ready(KB.length) : T.loadingKb;
+    addMsg(msgs, "bot", T.hello + ready + T.ask);
 
     panel.querySelector(".gman-chat-close").addEventListener("click", closeChat);
 
@@ -211,7 +272,7 @@
         KB = parseFaqHtml(html);
         var msgs = document.getElementById("gman-chat-messages");
         if (msgs && KB.length) {
-          addMsg(msgs, "bot", "Knowledge base aggiornata: " + KB.length + " risposte disponibili dalle FAQ.");
+          addMsg(msgs, "bot", T.updated(KB.length));
         }
       })
       .catch(function () {

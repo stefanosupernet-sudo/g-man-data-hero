@@ -1,19 +1,64 @@
 /**
- * G-Man i18n router
- * - Italy (geo) → Italian paths
- * - Abroad → English paths (/en/...)
- * - Cookie gman_lang remembers explicit choice
- * - ?lang=it|en forces language
+ * G-Man i18n helper
+ * - Never auto-redirect by geo, cookie, or browser language (Google must see each URL as itself)
+ * - Cookie gman_lang remembers an explicit IT | EN click
+ * - ?lang=it|en is an explicit choice and may switch once
  * - Visible IT | EN switcher on every page
  */
 (function () {
   var COOKIE = 'gman_lang';
   var MAX_AGE = 365 * 24 * 60 * 60;
 
-  function getCookie(name) {
-    var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-    return m ? decodeURIComponent(m[1]) : '';
-  }
+  var IT_TO_EN = {
+    '/': '/en/',
+    '/chi-sono/': '/en/who-i-am/',
+    '/come-ti-vedono-le-ai/': '/en/how-ai-and-google-see-you/',
+    '/blog/': '/en/blog/',
+    '/blog/carosello-instagram-data-hero-tracking-gtm/': '/en/blog/instagram-carousel-dirty-tracking-gtm/',
+    '/blog/etichette-personalizzate-filtri-concorrenza/': '/en/blog/custom-labels-competition-filters/',
+    '/blog/faq-google-ads-analytics-tracking/': '/en/blog/faq-google-ads-analytics-tracking/',
+    '/blog/glossario-metriche-google-ads/': '/en/blog/google-ads-metrics-glossary/',
+    '/blog/hard-reset-campagne-google-ads/': '/en/blog/hard-reset-google-ads-campaigns/',
+    '/blog/lead-generation-b2b-google-ads-salute-benessere/': '/en/blog/b2b-lead-generation-health-wellness/',
+    '/blog/lead-generation-certificazione-ambientale/': '/en/blog/b2b-lead-generation-environmental-certification/',
+    '/blog/performance-max-vs-shopping-ecommerce-moda/': '/en/blog/performance-max-vs-shopping-ecommerce-fashion/',
+    '/blog/prestashop-tracciamenti-fantasma-data-hero/': '/en/blog/prestashop-ghost-tracking/',
+    '/blog/quando-il-sito-blocca-la-strategia/': '/en/blog/when-website-blocks-strategy/',
+    '/blog/roas-200-costo-cpc-dimezzati/': '/en/blog/roas-200-cpc-halved/',
+    '/blog/roas-google-ads-200-agosto-2026/': '/en/blog/google-ads-roas-200-percent/',
+    '/servizi/': '/en/services/',
+    '/servizi/consulenza-strategica-ai/': '/en/services/strategy-ai/',
+    '/servizi/consulenza-strategica-ai/ai-controllo-umano/': '/en/services/strategy-ai/ai-human-control/',
+    '/servizi/consulenza-strategica-ai/audit-strategico/': '/en/services/strategy-ai/strategic-audit/',
+    '/servizi/consulenza-strategica-ai/smart-bidding/': '/en/services/strategy-ai/smart-bidding/',
+    '/servizi/google-ads/': '/en/services/google-ads/',
+    '/servizi/google-ads/demand-gen/': '/en/services/google-ads/demand-gen/',
+    '/servizi/google-ads/performance-max/': '/en/services/google-ads/performance-max/',
+    '/servizi/google-ads/remarketing/': '/en/services/google-ads/remarketing/',
+    '/servizi/google-ads/search/': '/en/services/google-ads/search/',
+    '/servizi/google-ads/shopping/': '/en/services/google-ads/shopping/',
+    '/servizi/google-ads/youtube/': '/en/services/google-ads/youtube/',
+    '/servizi/google-analytics-4/': '/en/services/google-analytics-4/',
+    '/servizi/google-analytics-4/eventi-chiave/': '/en/services/google-analytics-4/key-events/',
+    '/servizi/google-analytics-4/metriche/': '/en/services/google-analytics-4/metrics/',
+    '/servizi/google-analytics-4/remarketing-audience/': '/en/services/google-analytics-4/remarketing-audiences/',
+    '/servizi/merchant-center-feed/': '/en/services/merchant-center-feed/',
+    '/servizi/merchant-center-feed/feed-formati/': '/en/services/merchant-center-feed/feed-formats/',
+    '/servizi/merchant-center-feed/policy/': '/en/services/merchant-center-feed/policies/',
+    '/servizi/merchant-center-feed/regole-promozioni/': '/en/services/merchant-center-feed/rules-promotions/',
+    '/servizi/tag-manager-tracking/': '/en/services/tag-manager-tracking/',
+    '/servizi/tag-manager-tracking/conversion-linker/': '/en/services/tag-manager-tracking/conversion-linker/',
+    '/servizi/tag-manager-tracking/data-layer/': '/en/services/tag-manager-tracking/data-layer/',
+    '/servizi/tag-manager-tracking/eventi/': '/en/services/tag-manager-tracking/events/',
+    '/servizi/tag-manager-tracking/multi-piattaforma/': '/en/services/tag-manager-tracking/multi-platform/'
+  };
+
+  var EN_TO_IT = {};
+  Object.keys(IT_TO_EN).forEach(function (it) {
+    EN_TO_IT[IT_TO_EN[it]] = it;
+  });
+  EN_TO_IT['/en/chi-sono/'] = '/chi-sono/';
+
   function setCookie(name, value) {
     document.cookie =
       name +
@@ -24,62 +69,37 @@
       ';SameSite=Lax';
   }
 
+  function normalizePath(pathname) {
+    if (!pathname) return '/';
+    if (pathname === '/en') return '/en/';
+    if (pathname.slice(-1) !== '/' && pathname.indexOf('.') === -1) return pathname + '/';
+    return pathname;
+  }
+
   function pathLang(pathname) {
-    if (pathname === '/en' || pathname.indexOf('/en/') === 0) return 'en';
+    var p = normalizePath(pathname);
+    if (p === '/en/' || p.indexOf('/en/') === 0) return 'en';
     return 'it';
   }
 
   function toEnPath(pathname) {
-    if (pathname === '/en' || pathname.indexOf('/en/') === 0) {
-      if (pathname === '/en/chi-sono' || pathname === '/en/chi-sono/') return '/en/who-i-am/';
-      return pathname;
+    var p = normalizePath(pathname);
+    if (p === '/index/' || p === '/index.html') return '/en/';
+    if (pathLang(p) === 'en') {
+      if (p === '/en/chi-sono/') return '/en/who-i-am/';
+      return p;
     }
-    if (pathname === '/' || pathname === '') return '/en/';
-    if (pathname === '/index' || pathname === '/index/' || pathname === '/index.html') return '/en/';
-    var p = pathname.replace(/\/+$/, '') || '/';
-    if (p === '/chi-sono') return '/en/who-i-am/';
-    return '/en' + (pathname.charAt(0) === '/' ? pathname : '/' + pathname);
+    if (IT_TO_EN[p]) return IT_TO_EN[p];
+    if (p.indexOf('/blog/') === 0) return '/en/blog/';
+    return '/en/';
   }
 
   function toItPath(pathname) {
-    if (pathname === '/en' || pathname === '/en/') return '/';
-    if (pathname === '/en/who-i-am' || pathname === '/en/who-i-am/') return '/chi-sono/';
-    if (pathname === '/en/chi-sono' || pathname === '/en/chi-sono/') return '/chi-sono/';
-    if (pathname.indexOf('/en/') === 0) {
-      var rest = pathname.slice(3);
-      return rest || '/';
-    }
-    return pathname;
-  }
-
-  /** Pages that have a dedicated EN twin (redirect target). */
-  function hasEnTwin(itPath) {
-    var p = itPath.replace(/\/+$/, '') || '/';
-    if (p === '/' || p === '/index') return true;
-    if (p === '/chi-sono') return true;
-    if (p === '/blog') return true;
-    // Dedicated EN twins for specific blog pillars
-    if (p === '/blog/faq-google-ads-analytics-tracking') return true;
-    if (p.indexOf('/blog/') === 0) return false;
-    return false;
-  }
-
-  function detectCountry() {
-    return fetch('https://api.country.is/', { credentials: 'omit' })
-      .then(function (r) {
-        if (!r.ok) throw new Error('geo');
-        return r.json();
-      })
-      .then(function (j) {
-        return String(j.country || '').toUpperCase();
-      })
-      .catch(function () {
-        var langs = navigator.languages || [navigator.language || ''];
-        for (var i = 0; i < langs.length; i++) {
-          if (/^it\b/i.test(langs[i] || '')) return 'IT';
-        }
-        return 'XX';
-      });
+    var p = normalizePath(pathname);
+    if (pathLang(p) === 'it') return p;
+    if (EN_TO_IT[p]) return EN_TO_IT[p];
+    if (p.indexOf('/en/blog/') === 0) return '/blog/';
+    return '/';
   }
 
   function injectSwitcher(active) {
@@ -90,7 +110,9 @@
     wrap.setAttribute('role', 'navigation');
     wrap.setAttribute('aria-label', 'Language / Lingua');
     wrap.innerHTML =
-      '<span class="gman-lang-label">Lingua</span>' +
+      '<span class="gman-lang-label">' +
+      (pathLang(location.pathname) === 'en' ? 'Lang' : 'Lingua') +
+      '</span>' +
       '<button type="button" data-lang="it" class="' +
       (active === 'it' ? 'is-active' : '') +
       '" title="Italiano" aria-pressed="' +
@@ -150,83 +172,28 @@
       var lang = btn.getAttribute('data-lang');
       setCookie(COOKIE, lang);
       var path = location.pathname;
-      var target = lang === 'en' ? toEnPath(toItPath(path)) : toItPath(path);
-      if (
-        lang === 'en' &&
-        pathLang(path) === 'it' &&
-        path.indexOf('/blog/') === 0 &&
-        !hasEnTwin(path)
-      ) {
-        target = '/en/blog/';
-      }
+      var target = lang === 'en' ? toEnPath(path) : toItPath(path);
       var qs = location.search.replace(/[?&]lang=(it|en)/g, '').replace(/^&/, '?');
       if (qs === '?') qs = '';
       if (target !== path) location.href = target + qs + location.hash;
-      else location.reload();
     });
   }
 
-  function boot(preferred) {
-    var lang = pathLang(location.pathname);
-    injectSwitcher(preferred || lang);
-
-    if (!preferred) return;
-
-    if (preferred === 'en' && lang === 'it') {
-      var itPath = location.pathname;
-      // Individual IT blog posts without EN twin stay on IT
-      if (itPath.indexOf('/blog/') === 0 && itPath.replace(/\/+$/, '') !== '/blog' && !hasEnTwin(itPath)) {
-        return;
-      }
-      if (
-        hasEnTwin(itPath) ||
-        itPath === '/' ||
-        itPath === '/blog/' ||
-        itPath === '/blog' ||
-        itPath === '/chi-sono/' ||
-        itPath === '/chi-sono'
-      ) {
-        var dest = toEnPath(itPath);
-        if (dest !== itPath) {
-          location.replace(dest + location.search + location.hash);
-        }
-      }
-    } else if (preferred === 'it' && lang === 'en') {
-      var enPath = location.pathname;
-      // Keep user on dedicated EN blog articles (do not force IT)
-      if (
-        enPath.indexOf('/en/blog/') === 0 &&
-        enPath.replace(/\/+$/, '') !== '/en/blog'
-      ) {
-        return;
-      }
-      var destIt = toItPath(enPath);
-      if (destIt !== enPath) {
-        location.replace(destIt + location.search + location.hash);
-      }
-    }
-  }
-
   function start() {
+    var lang = pathLang(location.pathname);
+    injectSwitcher(lang);
+
     var params = new URLSearchParams(location.search);
     var forced = params.get('lang');
     if (forced === 'it' || forced === 'en') {
       setCookie(COOKIE, forced);
-      boot(forced);
-      return;
+      var target = forced === 'en' ? toEnPath(location.pathname) : toItPath(location.pathname);
+      var qs = location.search.replace(/[?&]lang=(it|en)/g, '').replace(/^&/, '?');
+      if (qs === '?') qs = '';
+      if (target !== normalizePath(location.pathname) && target !== location.pathname) {
+        location.replace(target + qs + location.hash);
+      }
     }
-
-    var saved = getCookie(COOKIE);
-    if (saved === 'it' || saved === 'en') {
-      boot(saved);
-      return;
-    }
-
-    detectCountry().then(function (country) {
-      var preferred = country === 'IT' ? 'it' : 'en';
-      setCookie(COOKIE, preferred);
-      boot(preferred);
-    });
   }
 
   if (document.readyState === 'loading') {
